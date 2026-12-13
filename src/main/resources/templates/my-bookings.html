@@ -1,0 +1,256 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Bookings - DriveEasy</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f7fa;
+            margin: 0;
+        }
+
+        header {
+            background: #14213d;
+            color: white;
+            padding: 20px 8%;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        .container {
+            padding: 40px 8%;
+        }
+
+        h1 {
+            text-align: center;
+            color: #14213d;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            margin-top: 30px;
+            box-shadow: 0 3px 10px #ddd;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: #14213d;
+            color: white;
+        }
+
+        .status {
+            font-weight: bold;
+            padding: 7px 14px;
+            border-radius: 20px;
+            display: inline-block;
+        }
+
+        .status-rented {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-returned {
+            background: #cce5ff;
+            color: #004085;
+        }
+
+        .status-cancelled {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .cancel-button {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 9px 14px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .return-button {
+            background: #198754;
+            color: white;
+            border: none;
+            padding: 9px 14px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .cancel-button:hover {
+            background: #bd2130;
+        }
+
+        .return-button:hover {
+            background: #146c43;
+        }
+
+        .message {
+            text-align: center;
+            color: green;
+            font-weight: bold;
+        }
+
+        .empty {
+            text-align: center;
+            margin-top: 40px;
+            color: #666;
+        }
+
+        @media (max-width: 700px) {
+            .table-container {
+                overflow-x: auto;
+            }
+
+            table {
+                min-width: 900px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>DriveEasy</h2>
+    <a href="/">Home</a>
+    <a href="/cars">Cars</a>
+    <a href="/my-bookings">My Bookings</a>
+    <a href="/logout">Logout</a>
+</header>
+
+<div class="container">
+
+    <h1>My Bookings</h1>
+
+    <p class="message"
+       th:if="${message}"
+       th:text="${message}">
+    </p>
+
+    <div th:if="${#lists.isEmpty(bookings)}" class="empty">
+        <h3>You haven't booked any cars yet.</h3>
+        <a href="/cars">Explore Cars</a>
+    </div>
+
+    <div class="table-container"
+         th:if="${not #lists.isEmpty(bookings)}">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Booking ID</th>
+                    <th>Car Name</th>
+                    <th>Pickup Date</th>
+                    <th>Return Date</th>
+                    <th>Rental Days</th>
+                    <th>Total Amount</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr th:each="booking : ${bookings}">
+
+                    <td th:text="${booking.rental_id}"></td>
+
+                    <td th:text="${booking.brand + ' ' + booking.model}"></td>
+
+                    <td th:text="${booking.rental_date}"></td>
+
+                    <td th:text="${booking.return_date}"></td>
+
+                    <td th:text="${booking.rental_days}"></td>
+
+                    <td>
+                        ₹<span th:text="${booking.total_cost}"></span>
+                    </td>
+
+                    <td>
+                        <span class="status status-rented"
+                              th:if="${booking.return_status == 'rented'}">
+                            Rented
+                        </span>
+
+                        <span class="status status-returned"
+                              th:if="${booking.return_status == 'returned'}">
+                            Returned
+                        </span>
+
+                        <span class="status status-cancelled"
+                              th:if="${booking.return_status == 'cancelled'}">
+                            Cancelled
+                        </span>
+                    </td>
+
+                    <td>
+
+                        <form th:if="${booking.canCancel}"
+                              action="/cancel-booking"
+                              method="post">
+
+                            <input type="hidden"
+                                   name="rentalId"
+                                   th:value="${booking.rental_id}">
+
+                            <button type="submit"
+                                    class="cancel-button"
+                                    onclick="return confirm('Are you sure you want to cancel this booking?')">
+                                Cancel Booking
+                            </button>
+
+                        </form>
+
+                        <form th:if="${booking.canReturn}"
+                              action="/return-booking"
+                              method="post">
+
+                            <input type="hidden"
+                                   name="rentalId"
+                                   th:value="${booking.rental_id}">
+
+                            <button type="submit"
+                                    class="return-button"
+                                    onclick="return confirm('Confirm that you have returned this car?')">
+                                Return Car
+                            </button>
+
+                        </form>
+
+                        <span th:if="${!booking.canCancel and !booking.canReturn}">
+                            No Action
+                        </span>
+
+                    </td>
+
+                </tr>
+
+            </tbody>
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>

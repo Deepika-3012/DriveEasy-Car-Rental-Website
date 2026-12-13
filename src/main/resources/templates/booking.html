@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Your Car - DriveEasy</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #e8eef8;
+            margin: 0;
+            padding: 40px 15px;
+        }
+
+        .booking-box {
+            background: white;
+            width: 400px;
+            max-width: 100%;
+            margin: auto;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 3px 15px #ccc;
+        }
+
+        h1 {
+            text-align: center;
+            color: #14213d;
+        }
+
+        label {
+            display: block;
+            margin-top: 18px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        .car-name {
+            text-align: center;
+            color: #fca311;
+            font-size: 20px;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        .price {
+            text-align: center;
+            font-weight: bold;
+            color: #14213d;
+        }
+
+        .error {
+            color: red;
+            text-align: center;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 12px;
+            background: #14213d;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="booking-box">
+
+    <h1>Book Your Car</h1>
+
+    <p class="car-name"
+       th:text="${car.brand + ' ' + car.model}"></p>
+
+    <p class="price">
+        ₹<span th:text="${car.pricePerDay}"></span> / Day
+    </p>
+
+    <p class="error" th:if="${error}" th:text="${error}"></p>
+
+    <form action="/booking" method="post">
+
+        <input type="hidden" name="carId" th:value="${car.carId}">
+
+        <label>Pickup Date</label>
+        <input type="date" name="pickupDate" required>
+
+        <label>Return Date</label>
+        <input type="date" name="returnDate" required>
+
+        <button type="submit">Continue Booking</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,159 @@
+```html
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DriveEasy - Car Rental</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f7fa;
+            color: #222;
+        }
+
+        header {
+            background-color: #14213d;
+            color: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 {
+            font-size: 26px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 100px 20px;
+            background: #e8eef8;
+        }
+
+        .hero h1 {
+            font-size: 45px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+
+        .hero button {
+            background-color: #fca311;
+            border: none;
+            padding: 14px 30px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .features {
+            padding: 50px 8%;
+            text-align: center;
+        }
+
+        .features h2 {
+            margin-bottom: 30px;
+        }
+
+        .feature-container {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .feature {
+            background: white;
+            padding: 30px;
+            width: 250px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px #ddd;
+        }
+
+        footer {
+            background: #14213d;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h2>DriveEasy</h2>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="/cars">Cars</a>
+
+            <span th:if="${session.loggedInCustomer == null}">
+                <a href="/login">Login</a>
+                <a href="/register">Register</a>
+            </span>
+
+            <span th:if="${session.loggedInCustomer != null}">
+                <a href="/logout">Logout</a>
+            </span>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Find Your Perfect Ride</h1>
+
+        <p>Rent your favourite car at affordable prices.</p>
+
+        <button onclick="window.location.href='/cars'">
+            Explore Cars
+        </button>
+    </section>
+
+    <section class="features">
+        <h2>Why Choose DriveEasy?</h2>
+
+        <div class="feature-container">
+
+            <div class="feature">
+                <h3>Wide Range of Cars</h3>
+                <p>Choose from different cars for every journey.</p>
+            </div>
+
+            <div class="feature">
+                <h3>Affordable Prices</h3>
+                <p>Enjoy comfortable rides at reasonable prices.</p>
+            </div>
+
+            <div class="feature">
+                <h3>Easy Booking</h3>
+                <p>Book your favourite car with simple steps.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 DriveEasy Car Rental. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
+```

@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Available Cars - DriveEasy</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f5f7fa;
+        }
+
+        header {
+            background-color: #14213d;
+            color: white;
+            padding: 20px 8%;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        .container {
+            padding: 40px 8%;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .car-container {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .car-card {
+            background: white;
+            width: 280px;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px #ddd;
+            text-align: center;
+        }
+
+        .car-image {
+            background: #e8eef8;
+            padding: 45px 10px;
+            font-size: 55px;
+            border-radius: 8px;
+        }
+
+        .price {
+            color: #fca311;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        button {
+            background: #14213d;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>DriveEasy</h2>
+    <a href="/">Home</a>
+    <a href="/cars">Cars</a>
+</header>
+
+<div class="container">
+
+    <h1>Available Cars</h1>
+
+    <div class="car-container">
+
+        <div class="car-card" th:each="car : ${cars}">
+
+            <div class="car-image">🚗</div>
+
+            <h2 th:text="${car.brand + ' ' + car.model}"></h2>
+
+            <p th:text="${car.category}"></p>
+
+            <p class="price">
+                ₹<span th:text="${car.pricePerDay}"></span> / Day
+            </p>
+
+            <button
+                th:onclick="|window.location.href='/booking?carId=${car.carId}'|">
+                Book Now
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

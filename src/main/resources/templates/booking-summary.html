@@ -1,0 +1,94 @@
+```html
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Summary - DriveEasy</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #e8eef8;
+            margin: 0;
+            padding: 40px 15px;
+        }
+
+        .summary-box {
+            background: white;
+            width: 400px;
+            max-width: 100%;
+            margin: auto;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 3px 15px #ccc;
+        }
+
+        h1 {
+            text-align: center;
+            color: #14213d;
+        }
+
+        .details {
+            margin-top: 25px;
+            line-height: 2;
+        }
+
+        .total {
+            color: #fca311;
+            font-size: 24px;
+            font-weight: bold;
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        a {
+            display: block;
+            text-align: center;
+            margin-top: 25px;
+            color: #14213d;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="summary-box">
+
+    <h1>Booking Summary</h1>
+
+    <div class="details">
+
+        <p><strong>Selected Car:</strong>
+            <span th:text="${carName}"></span>
+        </p>
+
+        <p><strong>Pickup Date:</strong>
+            <span th:text="${pickupDate}"></span>
+        </p>
+
+        <p><strong>Return Date:</strong>
+            <span th:text="${returnDate}"></span>
+        </p>
+
+        <p><strong>Rental Days:</strong>
+            <span th:text="${rentalDays}"></span>
+        </p>
+
+        <p><strong>Price Per Day:</strong>
+            ₹<span th:text="${dailyRate}"></span>
+        </p>
+
+    </div>
+
+    <div class="total">
+        Total Amount: ₹<span th:text="${totalAmount}"></span>
+    </div>
+
+    <a href="/cars">Back to Cars</a>
+
+</div>
+
+</body>
+</html>
+```
